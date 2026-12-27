@@ -1,6 +1,6 @@
 # stitches the shared head, nav and footer into each page
 import os, re
-D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(D); V = "1"
+D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(D); V = "2"
 def head(t, d): return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>onair</title><meta name="description" content="{d}"><meta name="theme-color" content="#08080a">
