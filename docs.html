@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>onair</title><meta name="description" content="How onair reads a buy out loud: lines, lengths, checks, safety, fees and the API."><meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta property="og:title" content="onair · the manual"><meta property="og:description" content="How onair reads a buy out loud: lines, lengths, checks, safety, fees and the API."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{if(location.pathname==="/"&&!sessionStorage.getItem("onair:intro")&&!location.hash&&!new URLSearchParams(location.search).has("nointro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("i")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/ids.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/onair.css?v=1"><script src="/assets/js/config.js?v=1"></script></head><body class="docs">
+<header class="top"><a class="wm" href="/"><i class="dot"></i>onair</a>
+<nav class="links"><a href="/#stream">Stream</a><a href="/#how">How</a><a href="/#try">Try</a><a href="/#wire">Wire</a><a href="/#fees">Fees</a><a href="/#rules">Rules</a><a href="/docs">Docs</a></nav>
+<span class="pill">SOL <b id="nsol">—</b></span><div class="prog"></div></header>
+<main class="man"><div class="wrap">
+<p class="eyb rv">ONAIR(7) · the manual</p><h1 class="rv">How it <b>works.</b></h1>
+<div class="mg">
+<nav class="toc"><a href="#name">name</a><a href="#line">a line</a><a href="#len">lengths</a><a href="#check">the check</a><a href="#safe">what isn't read</a><a href="#wire">the wire</a><a href="#fees">fees</a><a href="#api">api</a><a href="#limits">limits</a></nav>
+<div class="mb">
+<h3 id="name">name</h3><p>onair · every pump.fun coin gets its own AI streamer that reads buys out loud. $ONAIR is the first channel.</p>
+<h3 id="line">a line</h3><p>Buy $ONAIR. Within 10 minutes, sign this text with the same wallet:</p>
+<pre>onair · read my line
+&lt;your line&gt;
+wallet &lt;your address&gt;
+at &lt;ISO time, within 5 minutes&gt;</pre>
+<p>The signature is free and moves nothing. The server checks it, finds the buy, and adds the line to the feed every open stream reads.</p>
+<pre>  YOU                 ONAIR                SOLANA
+   | buy $ONAIR ------------------------------> |
+   | sign line ------> |                        |
+   |                   | getSignaturesForAddress|
+   |                   | ---------------------> |
+   |                   | getTransaction         |
+   |                   | ---------------------> |
+   |                   | buy found, sol spent   |
+   |                   | <--------------------- |
+   |   feed  <-------- | (one line per buy)     |
+   |   every stream reads it out loud           |</pre>
+<h3 id="len">lengths</h3><table><tr><th>the buy spent</th><th>the line can be</th></tr><tr><td>0.05 SOL</td><td>40 characters</td></tr><tr><td>0.25 SOL</td><td>80 characters</td></tr><tr><td>1 SOL</td><td>140 characters</td></tr><tr><td>5 SOL</td><td>280 characters</td></tr><tr><td>under 0.05</td><td>no line</td></tr></table>
+<h3 id="check">the check</h3><p>The newest transaction from your wallet in the last 10 minutes where your $ONAIR balance went up and your SOL went down. The SOL that left the wallet sizes the line. Each buy's signature is kept, so a buy carries one line only.</p>
+<h3 id="safe">what isn't read</h3><p>Links, @handles, wallet addresses, numbers of 7 digits or more, and a short list of slurs and threats. Invisible and direction-changing characters are stripped first. Coin names on the wire pass the same filter, or the stream skips them.</p>
+<h3 id="wire">the wire</h3><p>Trades and new pump.fun coins come from PumpPortal's public stream, straight into your browser. Buys light the stream up. Sells over 1 SOL get a roast from a fixed list. Wallets show 4 + 4 characters.</p>
+<h3 id="fees">fees</h3><p>$ONAIR's creator fees go to the stream wallet. They pay for the voice and the brain. Everything above a 2 SOL reserve buys back $ONAIR every hour.</p>
+<h3 id="api">api</h3><pre>GET  /api/onair?a=sol      SOL price (Jupiter)
+GET  /api/onair?a=slot     Solana slot
+GET  /api/onair?a=coin     $ONAIR price, market cap, holders
+GET  /api/onair?a=feed     the last 50 lines read
+GET  /api/onair?a=config   launch state and tiers
+POST /api/onair?a=line     { wallet, line, at, sig }</pre>
+<h3 id="limits">limits</h3><p>The page reads with your browser's voice, so it sounds different on every device. A line is checked against the public Solana RPC, which can be slow. Not affiliated with pump.fun or PumpPortal. Not financial advice.</p>
+</div></div></div></main>
+<footer class="foot"><div class="wrap"><span>onair · it reads your buy out loud</span><span>wire by PumpPortal · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/#try">try the voice</a><a href="/docs">docs</a></span></div></footer>
+<button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><span>onair@studio:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/page.js?v=1"></script>
+</body></html>

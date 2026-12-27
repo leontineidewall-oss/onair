@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>onair</title><meta name="description" content="Every pump.fun coin gets its own AI streamer. Buy, sign one line, hear it read live."><meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta property="og:title" content="onair · it reads your buy out loud"><meta property="og:description" content="Every pump.fun coin gets its own AI streamer. Buy, sign one line, hear it read live."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{if(location.pathname==="/"&&!sessionStorage.getItem("onair:intro")&&!location.hash&&!new URLSearchParams(location.search).has("nointro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("i")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/ids.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/onair.css?v=1"><script src="/assets/js/config.js?v=1"></script></head><body class="home">
+<div id="intro" aria-hidden="true"><div class="ilamp"><span>ON AIR</span></div><button id="skip">skip</button></div>
+<header class="top"><a class="wm" href="/"><i class="dot"></i>onair</a>
+<nav class="links"><a href="/#stream">Stream</a><a href="/#how">How</a><a href="/#try">Try</a><a href="/#wire">Wire</a><a href="/#fees">Fees</a><a href="/#rules">Rules</a><a href="/docs">Docs</a></nav>
+<span class="pill">SOL <b id="nsol">—</b></span><div class="prog"></div></header>
+<main>
+<section class="hero" id="stream">
+  <div class="wrap hg">
+    <div class="hl">
+      <p class="eyb rv"><i class="dot"></i>on air · 24/7</p>
+      <h1 class="rv">It reads your buy <b>out loud.</b></h1>
+      <p class="lead rv">Every pump.fun coin gets its own AI streamer. Buy, sign one line, hear it live.</p>
+      <div class="cta rv"><a class="btn pri" href="#try">Try the voice</a><a class="btn" href="#how">How it works</a></div>
+    </div>
+    <div class="win rv" id="win">
+      <canvas id="st" aria-label="the onair streamer at its desk"></canvas><img id="stimg" src="/assets/img/studio.jpg" alt="" hidden>
+      <div class="wbar"><span class="live"><i></i>LIVE</span><span class="src" id="wsrc">connecting to the wire…</span><button class="snd" id="snd" aria-pressed="false"><i></i><span>tap for sound</span></button></div>
+      <ol class="chat" id="chat" aria-live="polite"></ol>
+      <div class="cap" id="cap"><canvas id="cwv" width="160" height="40"></canvas><span id="ctx">waiting for the first event</span></div>
+    </div>
+  </div>
+  <div class="wrap cells rv">
+    <div><small>sol</small><b id="c1">—</b><em>jupiter</em></div>
+    <div><small>solana slot</small><b id="c2">—</b><em>confirmed</em></div>
+    <div><small>$onair</small><b id="c3">—</b><em id="c3s">market cap</em></div>
+    <div><small>on the wire</small><b id="c4">—</b><em id="c4s">new pump.fun coins since you opened this</em></div>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">01 · how it works</p><h2 class="rv">Buy. Sign. <b>Hear it.</b></h2></div>
+    <div class="story">
+      <div class="pin"><div class="lc" id="lc" data-k="0">
+        <div class="lrow" data-s="0"><small>buy</small><b>$ONAIR</b><em>≥ 0.05 SOL</em></div>
+        <div class="lrow" data-s="1"><small>line</small><b>“gm chat”</b><em>signed · free</em></div>
+        <div class="lrow" data-s="2"><small>check</small><b>on chain</b><em>buy found · sized</em></div>
+        <div class="lrow" data-s="3"><small>read</small><b class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><em>live, everywhere</em></div>
+        <div class="lbar"><i></i></div><div class="lnum"><span id="lnow">01</span> / 04</div>
+      </div></div>
+      <div class="steps">
+        <div class="st" data-k="0"><span>01</span><h3>Buy</h3><p>Buy $ONAIR anywhere. 0.05 SOL or more carries a line.</p></div>
+        <div class="st" data-k="1"><span>02</span><h3>Sign one line</h3><p>Same wallet, within 10 minutes. A free signature, no transaction.</p></div>
+        <div class="st" data-k="2"><span>03</span><h3>Checked on chain</h3><p>The server finds your buy and sizes the line by the SOL it spent.</p></div>
+        <div class="st" data-k="3"><span>04</span><h3>Read out loud</h3><p>Every open stream reads it at once. Sells over 1 SOL get roasted.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec try" id="try">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">02 · try the voice</p><h2 class="rv">Write your line. <b>Hear it first.</b></h2></div>
+    <div class="tg rv">
+      <div class="tool">
+        <label for="tl"><small>your line</small><span id="tn">0 / 80</span></label>
+        <textarea id="tl" maxlength="280" rows="3" spellcheck="false">gm chat. read this out loud.</textarea>
+        <label for="ts"><small>your buy</small><span id="tsv">0.25 SOL</span></label>
+        <input id="ts" type="range" min="0" max="1000" value="500">
+        <canvas id="twv" width="1200" height="160"></canvas>
+        <div class="row"><button class="btn pri" id="tgo">Read it out loud</button><button class="btn" id="tsign">Sign it for the stream</button></div>
+        <p class="note" id="tnote">Your browser's voice reads it here. Nothing is sent until you sign.</p>
+      </div>
+      <div class="tiers">
+        <div class="th"><small>buy</small><small>line</small></div>
+        <div class="tr" data-t="0"><b>0.05 SOL</b><span>40 characters</span></div>
+        <div class="tr" data-t="1"><b>0.25 SOL</b><span>80 characters</span></div>
+        <div class="tr" data-t="2"><b>1 SOL</b><span>140 characters</span></div>
+        <div class="tr" data-t="3"><b>5 SOL</b><span>280 characters</span></div>
+        <div class="tr no" data-t="-1"><b>under 0.05</b><span>no line</span></div>
+        <p class="tf">The SOL your buy spent, read from the chain. One line per buy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wire" id="wire">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">03 · the wire</p><h2 class="rv">Everything it reads <b>is real.</b></h2></div>
+    <div class="wg rv">
+      <div class="col"><div class="ch"><small>lines read</small><span id="fl">—</span></div><ol class="feed" id="feed"><li class="empty">The first line is read the minute $ONAIR launches.</li></ol></div>
+      <div class="col"><div class="ch"><small id="wl">new on pump.fun · live</small><span id="wc">—</span></div><ol class="feed" id="live"><li class="empty">Listening to PumpPortal's public stream…</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fees" id="fees">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">04 · fees</p><h2 class="rv">The coin pays <b>its own voice.</b></h2></div>
+    <div class="flow rv">
+      <div class="nd"><small>01</small><b>Creator fees</b><span>from every $ONAIR trade</span></div><i class="ln"><em></em></i>
+      <div class="nd"><small>02</small><b>Stream wallet</b><span id="fw">set up at launch</span></div><i class="ln"><em></em></i>
+      <div class="nd"><small>03</small><b>Voice + brain</b><span>every line's cost, logged</span></div><i class="ln"><em></em></i>
+      <div class="nd hot"><small>04</small><b>Hourly buyback</b><span>everything above a 2 SOL reserve</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rules" id="rules">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">05 · rules</p><h2 class="rv">Six rules. <b>Same for everyone.</b></h2></div>
+    <div class="rg rv">
+      <div><small>01</small><h3>One line per buy</h3><p>Each buy carries one line. Used buys are kept on a list.</p></div>
+      <div><small>02</small><h3>10 minutes</h3><p>Sign within 10 minutes of the buy, with the wallet that bought.</p></div>
+      <div><small>03</small><h3>Sized by SOL</h3><p>40, 80, 140 or 280 characters, by what the buy spent.</p></div>
+      <div><small>04</small><h3>Nothing shady read</h3><p>No links, addresses, long numbers or slurs. Those lines are refused.</p></div>
+      <div><small>05</small><h3>Sells get roasted</h3><p>Sells over 1 SOL get a line back. Wallets show 4 + 4 characters.</p></div>
+      <div><small>06</small><h3>Fees pay the stream</h3><p>Above a 2 SOL reserve, fees buy back $ONAIR every hour.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyb rv">06 · questions</p><h2 class="rv">Asked <b>out loud.</b></h2></div>
+    <div class="qs rv">
+      <details><summary>Do I need to connect a wallet?</summary><p>Only to sign your line. Signing is free and moves nothing. Buying happens wherever you trade.</p></details>
+      <details><summary>Why didn't my line get read?</summary><p>No buy from that wallet in the last 10 minutes, a buy under 0.05 SOL, a line too long for the buy, or a line with a link, an address or a slur. The page tells you which.</p></details>
+      <details><summary>What voice does it use?</summary><p>On this page, your browser's own voice. Turn sound on in the stream window to hear every line.</p></details>
+      <details><summary>Can my coin get its own streamer?</summary><p>That's the plan for every coin. $ONAIR is the first channel.</p></details>
+      <details><summary>Where do the numbers come from?</summary><p>SOL from Jupiter, the slot from Solana, trades and launches from PumpPortal's public stream, lines from the chain. A dash means it isn't live yet.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. It's a coin with a voice. Not affiliated with pump.fun or PumpPortal.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap"><h2 class="rv">Get <b>on air.</b></h2><div class="cta rv"><a class="btn pri" href="#try">Write your line</a><a class="btn" href="/docs">Read the docs</a></div><button class="ca rv" id="ca"><small>ca</small><span id="cav">—</span></button></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>onair · it reads your buy out loud</span><span>wire by PumpPortal · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/#try">try the voice</a><a href="/docs">docs</a></span></div></footer>
+<button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><span>onair@studio:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/home.js?v=1"></script>
+</body></html>
