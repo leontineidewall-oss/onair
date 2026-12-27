@@ -45,7 +45,7 @@ if (mint) { set("c4s", "$ONAIR trades since you opened this"); set("wl", "$ONAIR
 wire(mint, ev => {
   if (ev.type === "up") { set("wsrc", mint ? "live · $ONAIR trades and new pump.fun coins" : "warm-up · new pump.fun coins, live"); return; }
   if (ev.type === "down") { set("wsrc", "the wire dropped · reconnecting"); return; }
-  if (ev.type === "new") { const nm = safeName(ev.name), sy = safeName(ev.symbol); seen++; if (!mint) set("c4", fmt.num(seen)); set("wc", fmt.num(seen) + " new");
+  if (ev.type === "new") { const nm = safeName(ev.name), sy = safeName(String(ev.symbol || "").replace(/^\$+/, "")); seen++; if (!mint) set("c4", fmt.num(seen)); set("wc", fmt.num(seen) + " new");
     if (!nm || !sy) return; const mc = ev.mcap ? fmt.num(ev.mcap, 1) + " SOL mcap" : "";
     push("<em>NEW</em>" + esc(nm) + " · $" + esc(sy.toUpperCase()));
     list("live", "<em>NEW</em><span>" + esc(nm) + " · $" + esc(sy.toUpperCase()) + "</span><i>" + (mc || D) + "</i>");
